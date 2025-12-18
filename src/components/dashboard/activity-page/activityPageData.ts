@@ -1,0 +1,163 @@
+export type ActivityType = 'transaction' | 'payment' | 'investment' | 'expense' | 'income' | 'transfer' | 'subscription';
+export type ActivityStatus = 'completed' | 'pending' | 'failed' | 'processing';
+
+export interface ActivityItem {
+  id: string;
+  title: string;
+  description: string;
+  type: ActivityType;
+  status: ActivityStatus;
+  amount: string;
+  date: string;
+  time: string;
+  category?: string;
+  icon?: string;
+}
+
+export const activityItems: ActivityItem[] = [
+  {
+    id: '1',
+    title: 'Salary Payment Received',
+    description: 'Monthly salary from Tech Corp',
+    type: 'income',
+    status: 'completed',
+    amount: '+$5,500.00',
+    date: 'May 20, 2024',
+    time: '09:30 AM',
+    category: 'Salary',
+    icon: '💰',
+  },
+  {
+    id: '2',
+    title: 'Investment Return',
+    description: 'Quarterly dividend from Stock Portfolio',
+    type: 'investment',
+    status: 'completed',
+    amount: '+$1,250.00',
+    date: 'May 19, 2024',
+    time: '02:15 PM',
+    category: 'Investment',
+    icon: '📈',
+  },
+  {
+    id: '3',
+    title: 'Monthly Subscription',
+    description: 'Netflix Premium subscription',
+    type: 'subscription',
+    status: 'pending',
+    amount: '-$15.99',
+    date: 'May 19, 2024',
+    time: '11:45 AM',
+    category: 'Entertainment',
+    icon: '🎬',
+  },
+  {
+    id: '4',
+    title: 'Grocery Shopping',
+    description: 'Weekly groceries at SuperMart',
+    type: 'expense',
+    status: 'completed',
+    amount: '-$234.50',
+    date: 'May 18, 2024',
+    time: '04:20 PM',
+    category: 'Shopping',
+    icon: '🛒',
+  },
+  {
+    id: '5',
+    title: 'Bank Transfer',
+    description: 'Transfer to savings account',
+    type: 'transfer',
+    status: 'processing',
+    amount: '-$1,000.00',
+    date: 'May 18, 2024',
+    time: '10:00 AM',
+    category: 'Transfer',
+    icon: '💸',
+  },
+  {
+    id: '6',
+    title: 'Freelance Payment',
+    description: 'Payment for web development project',
+    type: 'income',
+    status: 'completed',
+    amount: '+$2,800.00',
+    date: 'May 17, 2024',
+    time: '03:30 PM',
+    category: 'Freelance',
+    icon: '💼',
+  },
+  {
+    id: '7',
+    title: 'Electricity Bill',
+    description: 'Monthly utility payment',
+    type: 'payment',
+    status: 'completed',
+    amount: '-$89.30',
+    date: 'May 16, 2024',
+    time: '08:15 AM',
+    category: 'Utilities',
+    icon: '⚡',
+  },
+  {
+    id: '8',
+    title: 'Stock Purchase',
+    description: 'Bought 10 shares of TechStock Inc',
+    type: 'investment',
+    status: 'completed',
+    amount: '-$450.00',
+    date: 'May 15, 2024',
+    time: '01:45 PM',
+    category: 'Investment',
+    icon: '📊',
+  },
+  {
+    id: '9',
+    title: 'Restaurant Payment',
+    description: 'Dinner at Fine Dining Restaurant',
+    type: 'expense',
+    status: 'completed',
+    amount: '-$156.75',
+    date: 'May 14, 2024',
+    time: '07:30 PM',
+    category: 'Dining',
+    icon: '🍽️',
+  },
+  {
+    id: '10',
+    title: 'Failed Payment',
+    description: 'Payment declined - insufficient funds',
+    type: 'payment',
+    status: 'failed',
+    amount: '-$234.50',
+    date: 'May 13, 2024',
+    time: '12:00 PM',
+    category: 'Payment',
+    icon: '❌',
+  },
+  {
+    id: '11',
+    title: 'Subscription Renewal',
+    description: 'Spotify Premium annual subscription',
+    type: 'subscription',
+    status: 'completed',
+    amount: '-$99.00',
+    date: 'May 12, 2024',
+    time: '09:00 AM',
+    category: 'Entertainment',
+    icon: '🎵',
+  },
+  {
+    id: '12',
+    title: 'Rental Income',
+    description: 'Monthly rent from property',
+    type: 'income',
+    status: 'completed',
+    amount: '+$1,200.00',
+    date: 'May 11, 2024',
+    time: '10:30 AM',
+    category: 'Rental',
+    icon: '🏠',
+  },
+];
+
