@@ -272,7 +272,7 @@ export const insightsService = {
       if (!recurring.has(key)) {
         recurring.set(key, []);
       }
-      recurring.get(key)!.push(t.amount);
+      recurring.get(key)!.push(Number(t.amount));
     });
 
     // Find opportunities (high recurring expenses)
@@ -312,7 +312,7 @@ export const insightsService = {
     const wallets = walletService.getAll();
 
     // Calculate total balance
-    const totalBalance = wallets.reduce((sum, w) => sum + w.balance, 0);
+    const totalBalance = wallets.reduce((sum, w) => sum + Number(w.balance || 0), 0);
 
     // Calculate monthly income and expenses
     const now = new Date();
@@ -325,11 +325,11 @@ export const insightsService = {
 
     const monthlyIncome = recentTransactions
       .filter((t) => t.type === 'income')
-      .reduce((sum, t) => sum + t.amount, 0);
+      .reduce((sum, t) => sum + Number(t.amount), 0);
 
     const monthlyExpenses = recentTransactions
       .filter((t) => t.type === 'expense')
-      .reduce((sum, t) => sum + t.amount, 0);
+      .reduce((sum, t) => sum + Number(t.amount), 0);
 
     const netCashFlow = monthlyIncome - monthlyExpenses;
 
@@ -418,12 +418,12 @@ export const insightsService = {
 
     // Calculate total portfolio value
     const totalValue = investments.reduce((sum, inv) => {
-      const currentValue = (inv.currentPrice || inv.averageCost) * inv.quantity;
+      const currentValue = (inv.currentPrice || inv.purchasePrice) * inv.quantity;
       return sum + currentValue;
     }, 0);
 
     // Calculate total gain/loss
-    const totalCost = investments.reduce((sum, inv) => sum + inv.averageCost * inv.quantity, 0);
+      const totalCost = investments.reduce((sum, inv) => sum + inv.purchasePrice * inv.quantity, 0);
     const gainLoss = totalValue - totalCost;
     const gainLossPercent = totalCost > 0 ? (gainLoss / totalCost) * 100 : 0;
 
@@ -452,21 +452,21 @@ export const insightsService = {
     if (expenses.length < 3) return insights;
 
     // Calculate average and standard deviation
-    const amounts = expenses.map((t) => t.amount);
+    const amounts = expenses.map((t) => Number(t.amount));
     const average = amounts.reduce((a, b) => a + b, 0) / amounts.length;
     const variance = amounts.reduce((sum, amount) => sum + Math.pow(amount - average, 2), 0) / amounts.length;
     const stdDev = Math.sqrt(variance);
 
     // Find anomalies (transactions > 2 standard deviations)
     expenses.forEach((t) => {
-      if (t.amount > average + 2 * stdDev) {
+      if (Number(t.amount) > average + 2 * stdDev) {
         insights.push({
           userId,
           type: 'anomaly_detection',
           title: 'Unusual Transaction Detected',
-          description: `A transaction of $${t.amount.toFixed(2)} in ${t.category || 'Uncategorized'} is significantly higher than your average spending.`,
+          description: `A transaction of $${Number(t.amount).toFixed(2)} in ${t.category || 'Uncategorized'} is significantly higher than your average spending.`,
           severity: 'warning',
-          amount: t.amount,
+          amount: Number(t.amount),
           category: t.category,
           metadata: { transactionId: t.id },
           actionable: true,

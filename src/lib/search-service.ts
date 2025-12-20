@@ -86,12 +86,12 @@ export const searchService = {
 
     // Search activity items
     if (!filters.types || filters.types.includes('activity')) {
-      const activities = activityItemService.getAll();
+      const activities = activityItemService.getAll() as Array<{ id: string; title: string; description?: string; category?: string; date: string; amount?: string; type?: string; status?: string }>;
       activities.forEach((activity) => {
         const matches =
           activity.title.toLowerCase().includes(lowerQuery) ||
-          activity.description?.toLowerCase().includes(lowerQuery) ||
-          activity.category?.toLowerCase().includes(lowerQuery);
+          (activity.description?.toLowerCase() || '').includes(lowerQuery) ||
+          (activity.category?.toLowerCase() || '').includes(lowerQuery);
 
         if (matches) {
           if (filters.dateRange?.start && activity.date < filters.dateRange.start) return;
