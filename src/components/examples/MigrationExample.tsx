@@ -5,6 +5,9 @@
  * to the centralized theme system.
  */
 
+import { useState } from 'react';
+import { components, text, bg, cn, conditionalTheme } from '@/lib/theme';
+
 // ============================================
 // BEFORE: Manual Dark Mode Classes
 // ============================================
@@ -34,8 +37,6 @@ export const OldComponent = () => {
 // ============================================
 // AFTER: Using Centralized Theme System
 // ============================================
-import { components, text, bg, cn } from '@/lib/theme';
-
 export const NewComponent = () => {
   return (
     <div className={bg.page}>
@@ -93,9 +94,6 @@ export const OldSelectionButtons = () => {
 };
 
 // AFTER
-import { components, conditionalTheme } from '@/lib/theme';
-import { useState } from 'react';
-
 export const NewSelectionButtons = () => {
   const [selected, setSelected] = useState('option1');
   

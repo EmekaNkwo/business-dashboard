@@ -2,6 +2,7 @@ import db from './db';
 import { Wallet, WalletType, WalletStatus } from '../components/dashboard/wallets-page/walletsData';
 import { Transaction } from '../components/dashboard/transactions/transactionsData';
 import { SummaryDataPoint } from '../components/dashboard/summary/summaryData';
+import { currencyService } from './currency-service';
 
 // Wallet operations
 export const walletService = {
@@ -17,11 +18,17 @@ export const walletService = {
 
   create: (wallet: Omit<Wallet, 'id'> & { id?: string }): Wallet => {
     const id = wallet.id || `wallet-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    const currency = wallet.currency || 'USD';
+    const balanceAmount = currencyService.parseAmount(wallet.balance);
+    const balanceInBaseCurrency = currencyService.convert(balanceAmount, currency, 'USD');
+    const exchangeRate = currencyService.getExchangeRate(currency, 'USD');
+
     const stmt = db.prepare(`
       INSERT INTO wallets (
-        id, name, type, status, balance, currency, accountNumber, bankName,
-        cardNumber, expiryDate, holderName, icon, color, transactions, lastTransaction
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        id, name, type, status, balance, balanceInBaseCurrency, currency, exchangeRate,
+        accountNumber, bankName, cardNumber, expiryDate, holderName, icon, color,
+        transactions, lastTransaction
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
     stmt.run(
@@ -30,7 +37,9 @@ export const walletService = {
       wallet.type,
       wallet.status,
       wallet.balance,
-      wallet.currency,
+      balanceInBaseCurrency,
+      currency,
+      exchangeRate,
       wallet.accountNumber || null,
       wallet.bankName || null,
       wallet.cardNumber || null,

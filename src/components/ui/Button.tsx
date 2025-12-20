@@ -9,6 +9,7 @@ interface ButtonProps {
   icon?: React.ReactNode;
   type?: 'button' | 'submit' | 'reset';
   form?: string;
+  disabled?: boolean;
   'aria-label'?: string;
 }
 
@@ -20,6 +21,7 @@ export const Button: React.FC<ButtonProps> = ({
   icon,
   type = 'button',
   form,
+  disabled = false,
   'aria-label': ariaLabel,
 }) => {
   const baseStyles = variant === 'ghost' 
@@ -30,7 +32,13 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       form={form}
-      className={cn(baseStyles, components.button[variant], className)}
+      disabled={disabled}
+      className={cn(
+        baseStyles,
+        components.button[variant],
+        disabled && 'opacity-50 cursor-not-allowed',
+        className
+      )}
       onClick={onClick}
       aria-label={ariaLabel}
     >

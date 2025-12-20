@@ -18,6 +18,8 @@ import {
 import { businessPrompts } from '../components/dashboard/business-prompt/promptsData';
 import { activityItems } from '../components/dashboard/activity-page/activityPageData';
 import { settingsSections } from '../components/dashboard/settings-page/settingsData';
+import { seedNotifications } from './notifications-seed';
+import { seedDashboardCustomization } from './dashboard-customization-seed';
 
 // Seed wallets
 export function seedWallets() {

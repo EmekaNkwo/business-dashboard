@@ -38,6 +38,7 @@ interface HeaderProps {
   showActionButtons?: boolean;
   onSearch?: (query: string) => void;
   onFilterClick?: () => void;
+  onCustomizeClick?: () => void;
 }
 
 export const Header = ({
@@ -126,6 +127,104 @@ export const Header = ({
               )}
             >
               Wallets
+            </Link>
+            <Link
+              href="/reports"
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium",
+                pathname === "/reports"
+                  ? "bg-black dark:bg-orange-600 text-white"
+                  : cn(
+                      text.secondary,
+                      "hover:bg-gray-100 dark:hover:bg-gray-700"
+                    )
+              )}
+            >
+              Reports
+            </Link>
+            <Link
+              href="/receipts"
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium",
+                pathname === "/receipts"
+                  ? "bg-black dark:bg-orange-600 text-white"
+                  : cn(
+                      text.secondary,
+                      "hover:bg-gray-100 dark:hover:bg-gray-700"
+                    )
+              )}
+            >
+              Receipts
+            </Link>
+            <Link
+              href="/investments"
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium",
+                pathname === "/investments"
+                  ? "bg-black dark:bg-orange-600 text-white"
+                  : cn(
+                      text.secondary,
+                      "hover:bg-gray-100 dark:hover:bg-gray-700"
+                    )
+              )}
+            >
+              Investments
+            </Link>
+            <Link
+              href="/notifications"
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium",
+                pathname === "/notifications"
+                  ? "bg-black dark:bg-orange-600 text-white"
+                  : cn(
+                      text.secondary,
+                      "hover:bg-gray-100 dark:hover:bg-gray-700"
+                    )
+              )}
+            >
+              Notifications
+            </Link>
+            <Link
+              href="/forecasting"
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium",
+                pathname === "/forecasting"
+                  ? "bg-black dark:bg-orange-600 text-white"
+                  : cn(
+                      text.secondary,
+                      "hover:bg-gray-100 dark:hover:bg-gray-700"
+                    )
+              )}
+            >
+              Forecasting
+            </Link>
+            <Link
+              href="/insights"
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium",
+                pathname === "/insights"
+                  ? "bg-black dark:bg-orange-600 text-white"
+                  : cn(
+                      text.secondary,
+                      "hover:bg-gray-100 dark:hover:bg-gray-700"
+                    )
+              )}
+            >
+              Insights
+            </Link>
+            <Link
+              href="/integrations"
+              className={cn(
+                "px-4 py-2 rounded-lg text-sm font-medium",
+                pathname === "/integrations"
+                  ? "bg-black dark:bg-orange-600 text-white"
+                  : cn(
+                      text.secondary,
+                      "hover:bg-gray-100 dark:hover:bg-gray-700"
+                    )
+              )}
+            >
+              Integrations
             </Link>
             <Link
               href="/settings"
@@ -278,6 +377,16 @@ export const Header = ({
                 // Handle card addition logic here
               }}
             />
+            {/* Customize Dashboard Button */}
+            {onCustomizeClick && (
+              <Button
+                variant="outline"
+                icon={<Settings className="w-4 h-4" />}
+                onClick={onCustomizeClick}
+              >
+                Customize
+              </Button>
+            )}
           </div>
         )}
       </div>

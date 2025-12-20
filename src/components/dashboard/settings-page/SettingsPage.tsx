@@ -3,6 +3,7 @@
 import { Header } from "../Header";
 import { SettingsProfile } from "./SettingsProfile";
 import { SettingsSection } from "./SettingsSection";
+import { ExportImportSection } from "./ExportImportSection";
 import { useSettingsPage } from "./useSettingsPage";
 import { bg } from "@/lib/theme";
 
@@ -28,6 +29,7 @@ export const SettingsPage = () => {
               onSettingChange={handleSettingChange}
             />
           ))}
+          <ExportImportSection />
         </div>
       </main>
     </div>

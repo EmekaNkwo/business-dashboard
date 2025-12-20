@@ -7,6 +7,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { AdvancedSearchModal } from "@/components/dashboard/search/AdvancedSearchModal";
 import { bg, text, border, components, cn } from "@/lib/theme";
 
 interface SearchResult {
@@ -51,6 +52,7 @@ export const SidebarSearch: React.FC<SidebarSearchProps> = ({ children }) => {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [open, setOpen] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   useEffect(() => {
     if (query.trim()) {
@@ -164,14 +166,29 @@ export const SidebarSearch: React.FC<SidebarSearchProps> = ({ children }) => {
           )}
 
           {!query && (
-            <div className="p-8 text-center">
+            <div className="p-8 text-center space-y-4">
               <p className={cn("text-sm", text.tertiary)}>
                 Start typing to search...
               </p>
+              <button
+                onClick={() => {
+                  setOpen(false);
+                  setShowAdvanced(true);
+                }}
+                className={cn(
+                  "text-sm px-4 py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600 transition-colors"
+                )}
+              >
+                Open Advanced Search
+              </button>
             </div>
           )}
         </div>
       </PopoverContent>
+      <AdvancedSearchModal
+        isOpen={showAdvanced}
+        onClose={() => setShowAdvanced(false)}
+      />
     </Popover>
   );
 };
