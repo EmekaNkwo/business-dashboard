@@ -19,7 +19,13 @@ export interface Receipt {
   updatedAt: string;
 }
 
-const receiptsDir = path.join(process.cwd(), 'data', 'receipts');
+// On Vercel, use /tmp directory (writable but ephemeral)
+// In production, you should use cloud storage (S3, Cloudinary, etc.)
+const isVercel = process.env.VERCEL === '1' || process.env.VERCEL_ENV;
+const receiptsDir = isVercel
+  ? path.join('/tmp', 'receipts')
+  : path.join(process.cwd(), 'data', 'receipts');
+
 if (!fs.existsSync(receiptsDir)) {
   fs.mkdirSync(receiptsDir, { recursive: true });
 }

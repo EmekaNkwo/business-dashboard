@@ -3,12 +3,19 @@ import path from 'path';
 import fs from 'fs';
 
 // Get the database path
-const dbPath = path.join(process.cwd(), 'data', 'business-dashboard.db');
+// On Vercel, use /tmp directory (writable but ephemeral)
+// In production, you should use a proper database (Postgres, Turso, etc.)
+const isVercel = process.env.VERCEL === '1' || process.env.VERCEL_ENV;
+const dbPath = isVercel
+  ? path.join('/tmp', 'business-dashboard.db')
+  : path.join(process.cwd(), 'data', 'business-dashboard.db');
 
-// Ensure the data directory exists
-const dataDir = path.dirname(dbPath);
-if (!fs.existsSync(dataDir)) {
-  fs.mkdirSync(dataDir, { recursive: true });
+// Ensure the data directory exists (only for local development)
+if (!isVercel) {
+  const dataDir = path.dirname(dbPath);
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+  }
 }
 
 // Initialize database (singleton pattern for Next.js)
@@ -16,9 +23,22 @@ let dbInstance: Database.Database | null = null;
 
 function getDatabase(): Database.Database {
   if (!dbInstance) {
-    dbInstance = new Database(dbPath);
-    // Enable foreign keys
-    dbInstance.pragma('foreign_keys = ON');
+    try {
+      // Ensure /tmp directory exists on Vercel
+      if (isVercel && !fs.existsSync('/tmp')) {
+        fs.mkdirSync('/tmp', { recursive: true });
+      }
+      dbInstance = new Database(dbPath);
+      // Enable foreign keys
+      dbInstance.pragma('foreign_keys = ON');
+    } catch (error) {
+      console.error('Database initialization error:', error);
+      if (isVercel) {
+        console.error('⚠️  SQLite on Vercel is not recommended for production.');
+        console.error('Please use Vercel Postgres or Turso. See VERCEL_DEPLOYMENT.md for details.');
+      }
+      throw error;
+    }
     
     // Create tables
     dbInstance.exec(`

@@ -63,6 +63,15 @@ src/
 
 Deploy easily with [Vercel](https://vercel.com) or any Next.js-compatible platform.
 
+### ⚠️ Important: Database on Vercel
+
+SQLite doesn't work well on Vercel's serverless functions. The app will use `/tmp` directory (data won't persist). For production, use:
+
+- **Vercel Postgres** (recommended) - See `VERCEL_DEPLOYMENT.md`
+- **Turso** (SQLite-compatible cloud database) - See `VERCEL_DEPLOYMENT.md`
+
+See `VERCEL_DEPLOYMENT.md` for detailed migration instructions.
+
 ---
 
 Built with ❤️ using Next.js and React
