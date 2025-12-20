@@ -2,6 +2,10 @@
 
 A modern business dashboard for managing investments, income, expenses, and financial activities. Built with Next.js, React, and SQLite.
 
+## 📸 Preview
+
+![Dashboard Preview](./public/images/dashboard.png)
+
 ## 🚀 Features
 
 - **Dashboard**: Financial summary, activity tracking, transaction history, and business insights
