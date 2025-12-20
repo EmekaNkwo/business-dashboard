@@ -58,7 +58,7 @@ export const NotificationsDropdown: React.FC<NotificationsDropdownProps> = ({
       side="bottom"
       align="end"
       footer={
-        <Link href="/notifications" className={cn('w-full text-sm font-medium text-center block', text.link)}>
+        <Link href="/notifications" className={cn('w-full text-sm font-medium text-center block', text.primary, 'hover:underline')}>
           View all notifications
         </Link>
       }

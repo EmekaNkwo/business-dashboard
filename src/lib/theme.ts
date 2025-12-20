@@ -6,7 +6,13 @@
  */
 
 import { type ClassValue } from 'clsx';
-import { cn } from './utils';
+import { clsx } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
+// Utility function to merge class names
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
 
 /**
  * Theme-aware background colors
@@ -177,8 +183,7 @@ export function theme(...classes: ClassValue[]): string {
   return cn(...classes);
 }
 
-// Re-export cn for convenience
-export { cn } from './utils';
+// cn is already exported above
 
 /**
  * Conditional theme classes based on state

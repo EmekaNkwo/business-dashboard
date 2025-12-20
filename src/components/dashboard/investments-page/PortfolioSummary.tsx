@@ -2,7 +2,7 @@
 
 import { Card } from '@/components/ui/Card';
 import { TrendingUp, TrendingDown, DollarSign, PieChart } from 'lucide-react';
-import { PortfolioSummary as Summary } from '@/store/investmentsStore';
+import { type PortfolioSummary as Summary } from '@/store/investmentsStore';
 import { text, cn } from '@/lib/theme';
 
 interface PortfolioSummaryProps {

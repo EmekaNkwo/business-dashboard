@@ -159,7 +159,7 @@ export const DashboardCustomizationModal: React.FC<DashboardCustomizationModalPr
                       <span className={cn('font-medium', text.primary)}>
                         {widgetTypes.find((t) => t.value === widget.widgetType)?.label || widget.widgetType}
                       </span>
-                      <span className={cn('text-xs px-2 py-0.5 rounded', bg.muted, text.tertiary)}>
+                      <span className={cn('text-xs px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700', text.tertiary)}>
                         {widget.size}
                       </span>
                       {!widget.visible && (

@@ -9,14 +9,14 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   helperText?: string;
 }
 
-export const Input: React.FC<InputProps> = ({
+export const Input = React.forwardRef<HTMLInputElement, InputProps>(({
   label,
   icon: Icon,
   error,
   helperText,
   className = '',
   ...props
-}) => {
+}, ref) => {
   const errorStyles = error ? 'border-red-300 dark:border-red-700 focus:ring-red-500' : '';
 
   return (
@@ -33,6 +33,7 @@ export const Input: React.FC<InputProps> = ({
           </div>
         )}
         <input
+          ref={ref}
           className={cn(
             components.input,
             Icon && 'pl-10',
@@ -50,5 +51,5 @@ export const Input: React.FC<InputProps> = ({
       )}
     </div>
   );
-};
+});
 

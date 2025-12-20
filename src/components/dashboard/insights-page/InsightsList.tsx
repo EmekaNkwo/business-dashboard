@@ -90,11 +90,11 @@ export const InsightsList: React.FC<InsightsListProps> = ({
                     )}
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={cn('text-xs px-2 py-0.5 rounded', bg.muted, text.tertiary)}>
+                    <span className={cn('text-xs px-2 py-0.5 rounded', 'bg-gray-200 dark:bg-gray-700', text.tertiary)}>
                       {getTypeLabel(insight.type)}
                     </span>
                     {insight.category && (
-                      <span className={cn('text-xs px-2 py-0.5 rounded', bg.muted, text.tertiary)}>
+                      <span className={cn('text-xs px-2 py-0.5 rounded', 'bg-gray-200 dark:bg-gray-700', text.tertiary)}>
                         {insight.category}
                       </span>
                     )}
@@ -144,7 +144,7 @@ export const InsightsList: React.FC<InsightsListProps> = ({
                 {insight.actionable && insight.actionUrl && (
                   <Link
                     href={insight.actionUrl}
-                    className={cn('text-sm font-medium flex items-center gap-1', text.link)}
+                    className={cn('text-sm font-medium flex items-center gap-1', text.primary + ' hover:underline')}
                   >
                     {insight.actionLabel || 'View Details'}
                     <ExternalLink className="w-4 h-4" />

@@ -27,18 +27,18 @@ export default function Home() {
   return (
     <div className={bg.page}>
       <Header onCustomizeClick={() => setShowCustomization(true)} />
-      <main className="mx-14 px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <main className="mx-4 sm:mx-6 md:mx-8 lg:mx-14 px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {/* Left Column - Summary & Business Prompt */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="md:col-span-2 space-y-4 sm:space-y-6">
             {showSummary && <SummarySection />}
             <BusinessPrompt />
           </div>
 
           {/* Right Column - Activity & Transactions */}
-          <div className="space-y-6">
+          <div className="md:col-span-2 lg:col-span-1 space-y-4 sm:space-y-6">
             {showActivity && <ActivitySection />}
-            {showTransactions && <TransactionHistory />}
+            {showTransactions && <TransactionHistory limit={5} />}
           </div>
         </div>
       </main>

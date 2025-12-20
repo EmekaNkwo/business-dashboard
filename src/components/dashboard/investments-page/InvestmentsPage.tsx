@@ -58,7 +58,11 @@ export const InvestmentsPage = () => {
           <InvestmentsList
             investments={investments}
             onView={handleView}
-            onEdit={handleEdit}
+            onEdit={(investment) => {
+              // For now, just open the add modal with the investment data
+              // In a real app, you'd have an edit modal
+              setShowAddModal(true);
+            }}
             onDelete={handleDelete}
           />
         )}

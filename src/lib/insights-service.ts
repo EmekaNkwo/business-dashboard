@@ -104,39 +104,39 @@ export const insightsService = {
 
   // Insight generation
   generateInsights: (userId: string = 'default'): FinancialInsight[] => {
-    const insights: FinancialInsight[] = [];
+    const insights: Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'>[] = [];
 
     // 1. Spending Pattern Analysis
     const spendingInsight = insightsService.analyzeSpendingPatterns(userId);
-    if (spendingInsight) insights.push(spendingInsight);
+    if (spendingInsight) insights.push({ ...spendingInsight, id: '', read: false, createdAt: new Date().toISOString() } as FinancialInsight);
 
     // 2. Income Trend Analysis
     const incomeInsight = insightsService.analyzeIncomeTrends(userId);
-    if (incomeInsight) insights.push(incomeInsight);
+    if (incomeInsight) insights.push({ ...incomeInsight, id: '', read: false, createdAt: new Date().toISOString() } as FinancialInsight);
 
     // 3. Budget Alerts
     const budgetInsights = insightsService.checkBudgetAlerts(userId);
-    insights.push(...budgetInsights);
+    insights.push(...budgetInsights.map(insight => ({ ...insight, id: '', read: false, createdAt: new Date().toISOString() } as FinancialInsight)));
 
     // 4. Savings Opportunities
     const savingsInsight = insightsService.findSavingsOpportunities(userId);
-    if (savingsInsight) insights.push(savingsInsight);
+    if (savingsInsight) insights.push({ ...savingsInsight, id: '', read: false, createdAt: new Date().toISOString() } as FinancialInsight);
 
     // 5. Cash Flow Warnings
     const cashFlowInsights = insightsService.checkCashFlow(userId);
-    insights.push(...cashFlowInsights);
+    insights.push(...cashFlowInsights.map(insight => ({ ...insight, id: '', read: false, createdAt: new Date().toISOString() } as FinancialInsight)));
 
     // 6. Category Analysis
     const categoryInsight = insightsService.analyzeCategories(userId);
-    if (categoryInsight) insights.push(categoryInsight);
+    if (categoryInsight) insights.push({ ...categoryInsight, id: '', read: false, createdAt: new Date().toISOString() } as FinancialInsight);
 
     // 7. Investment Recommendations
     const investmentInsight = insightsService.analyzeInvestments(userId);
-    if (investmentInsight) insights.push(investmentInsight);
+    if (investmentInsight) insights.push({ ...investmentInsight, id: '', read: false, createdAt: new Date().toISOString() } as FinancialInsight);
 
     // 8. Anomaly Detection
     const anomalyInsights = insightsService.detectAnomalies(userId);
-    insights.push(...anomalyInsights);
+    insights.push(...anomalyInsights.map(insight => ({ ...insight, id: '', read: false, createdAt: new Date().toISOString() } as FinancialInsight)));
 
     // Save insights to database
     insights.forEach((insight) => {
@@ -147,10 +147,10 @@ export const insightsService = {
       }
     });
 
-    return insights;
+    return insights as FinancialInsight[];
   },
 
-  analyzeSpendingPatterns: (userId: string): FinancialInsight | null => {
+  analyzeSpendingPatterns: (userId: string): Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'> | null => {
     const transactions = transactionService.getAll();
     const expenses = transactions.filter((t) => t.type === 'expense');
     
@@ -160,7 +160,7 @@ export const insightsService = {
     const monthlyTotals = new Map<string, number>();
     expenses.forEach((t) => {
       const month = new Date(t.date).toISOString().slice(0, 7);
-      monthlyTotals.set(month, (monthlyTotals.get(month) || 0) + t.amount);
+      monthlyTotals.set(month, (monthlyTotals.get(month) || 0) + Number(t.amount));
     });
 
     const amounts = Array.from(monthlyTotals.values());
@@ -187,7 +187,7 @@ export const insightsService = {
     return null;
   },
 
-  analyzeIncomeTrends: (userId: string): FinancialInsight | null => {
+  analyzeIncomeTrends: (userId: string): Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'> | null => {
     const transactions = transactionService.getAll();
     const income = transactions.filter((t) => t.type === 'income');
     
@@ -196,7 +196,7 @@ export const insightsService = {
     const monthlyTotals = new Map<string, number>();
     income.forEach((t) => {
       const month = new Date(t.date).toISOString().slice(0, 7);
-      monthlyTotals.set(month, (monthlyTotals.get(month) || 0) + t.amount);
+      monthlyTotals.set(month, (monthlyTotals.get(month) || 0) + Number(t.amount));
     });
 
     const amounts = Array.from(monthlyTotals.values());
@@ -222,8 +222,8 @@ export const insightsService = {
     return null;
   },
 
-  checkBudgetAlerts: (userId: string): FinancialInsight[] => {
-    const insights: FinancialInsight[] = [];
+  checkBudgetAlerts: (userId: string): Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'>[] => {
+    const insights: Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'>[] = [];
     const transactions = transactionService.getAll();
     const expenses = transactions.filter((t) => t.type === 'expense');
 
@@ -231,11 +231,11 @@ export const insightsService = {
     const categoryTotals = new Map<string, number>();
     expenses.forEach((t) => {
       const category = t.category || 'Uncategorized';
-      categoryTotals.set(category, (categoryTotals.get(category) || 0) + t.amount);
+      categoryTotals.set(category, (categoryTotals.get(category) || 0) + Number(t.amount));
     });
 
     // Simple budget check (assuming 80% of average as threshold)
-    const averageExpense = expenses.reduce((sum, t) => sum + t.amount, 0) / expenses.length;
+    const averageExpense = expenses.reduce((sum, t) => sum + Number(t.amount), 0) / expenses.length;
     const budgetThreshold = averageExpense * 0.8;
 
     categoryTotals.forEach((total, category) => {
@@ -259,7 +259,7 @@ export const insightsService = {
     return insights;
   },
 
-  findSavingsOpportunities: (userId: string): FinancialInsight | null => {
+  findSavingsOpportunities: (userId: string): Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'> | null => {
     const transactions = transactionService.getAll();
     const expenses = transactions.filter((t) => t.type === 'expense');
     
@@ -268,7 +268,7 @@ export const insightsService = {
     // Find recurring expenses
     const recurring = new Map<string, number[]>();
     expenses.forEach((t) => {
-      const key = `${t.category}-${t.description}`;
+      const key = `${t.category || 'Uncategorized'}-${t.amount}`;
       if (!recurring.has(key)) {
         recurring.set(key, []);
       }
@@ -306,8 +306,8 @@ export const insightsService = {
     return null;
   },
 
-  checkCashFlow: (userId: string): FinancialInsight[] => {
-    const insights: FinancialInsight[] = [];
+  checkCashFlow: (userId: string): Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'>[] => {
+    const insights: Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'>[] = [];
     const transactions = transactionService.getAll();
     const wallets = walletService.getAll();
 
@@ -366,7 +366,7 @@ export const insightsService = {
     return insights;
   },
 
-  analyzeCategories: (userId: string): FinancialInsight | null => {
+  analyzeCategories: (userId: string): Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'> | null => {
     const transactions = transactionService.getAll();
     const expenses = transactions.filter((t) => t.type === 'expense');
     
@@ -375,7 +375,7 @@ export const insightsService = {
     const categoryTotals = new Map<string, number>();
     expenses.forEach((t) => {
       const category = t.category || 'Uncategorized';
-      categoryTotals.set(category, (categoryTotals.get(category) || 0) + t.amount);
+      categoryTotals.set(category, (categoryTotals.get(category) || 0) + Number(t.amount));
     });
 
     const total = Array.from(categoryTotals.values()).reduce((a, b) => a + b, 0);
@@ -400,7 +400,7 @@ export const insightsService = {
     return null;
   },
 
-  analyzeInvestments: (userId: string): FinancialInsight | null => {
+  analyzeInvestments: (userId: string): Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'> | null => {
     const investments = investmentService.getAll();
     
     if (investments.length === 0) {
@@ -444,8 +444,8 @@ export const insightsService = {
     return null;
   },
 
-  detectAnomalies: (userId: string): FinancialInsight[] => {
-    const insights: FinancialInsight[] = [];
+  detectAnomalies: (userId: string): Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'>[] => {
+    const insights: Omit<FinancialInsight, 'id' | 'read' | 'createdAt' | 'readAt'>[] = [];
     const transactions = transactionService.getAll();
     const expenses = transactions.filter((t) => t.type === 'expense');
     

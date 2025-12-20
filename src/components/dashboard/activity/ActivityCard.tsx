@@ -38,12 +38,12 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
     <Card 
       className={`
         ${dark ? 'bg-gradient-to-br from-orange-900 to-orange-800 text-white border-orange-800' : ''} 
-        transition-all duration-300 hover:shadow-lg hover:scale-[1.02]
+        transition-all duration-300 hover:shadow-lg active:scale-[0.98] sm:hover:scale-[1.02]
       `}
     >
-      <div className="flex items-start justify-between mb-4">
+      <div className="flex items-start justify-between mb-3 sm:mb-4">
         <div className={`
-          p-3 rounded-xl transition-transform duration-300 hover:scale-110
+          p-2 sm:p-3 rounded-xl transition-transform duration-300 sm:hover:scale-110
           ${dark ? 'bg-orange-800/50 backdrop-blur-sm' : 'bg-orange-100 dark:bg-orange-900/30'}
         `}>
           {icon}
@@ -66,20 +66,20 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
       </div>
       
       <p className={cn(
-        'text-sm font-medium mb-2',
+        'text-xs sm:text-sm font-medium mb-1 sm:mb-2',
         dark ? 'text-orange-200' : text.secondary
       )}>
         {title}
       </p>
       
       <p className={cn(
-        'text-2xl font-bold mb-4',
+        'text-xl sm:text-2xl font-bold mb-3 sm:mb-4',
         dark ? 'text-white' : text.primary
       )}>
         {value}
       </p>
       
-      <div className="h-16 min-h-[64px] w-full">
+      <div className="h-12 sm:h-16 min-h-[48px] sm:min-h-[64px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData} margin={{ top: 5, right: 5, left: 5, bottom: 5 }}>
             <Tooltip 

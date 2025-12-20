@@ -36,7 +36,7 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
             tickFormatter={(value) => currencyService.formatCurrency(value)}
           />
           <Tooltip
-            formatter={(value: number) => currencyService.formatCurrency(value)}
+            formatter={(value: number | undefined) => currencyService.formatCurrency(value ?? 0)}
             contentStyle={{
               backgroundColor: 'var(--bg-card)',
               border: '1px solid var(--border)',

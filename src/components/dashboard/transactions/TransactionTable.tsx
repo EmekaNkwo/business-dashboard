@@ -16,23 +16,23 @@ export const TransactionTable: React.FC<TransactionTableProps> = ({
 }) => {
   return (
     <Card className="overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full">
+      <div className="overflow-x-auto -mx-4 sm:mx-0">
+        <table className="w-full min-w-[640px] sm:min-w-0">
           <thead>
             <tr className={cn('border-b bg-gray-50/50 dark:bg-gray-800/50', border.default)}>
-              <th className={cn('text-left py-3.5 px-4 text-xs font-semibold uppercase tracking-wider', text.label)}>
+              <th className={cn('text-left py-3 px-3 sm:py-3.5 sm:px-4 text-xs font-semibold uppercase tracking-wider', text.label)}>
                 Name
               </th>
-              <th className={cn('text-left py-3.5 px-4 text-xs font-semibold uppercase tracking-wider', text.label)}>
+              <th className={cn('text-left py-3 px-3 sm:py-3.5 sm:px-4 text-xs font-semibold uppercase tracking-wider hidden md:table-cell', text.label)}>
                 ID
               </th>
-              <th className={cn('text-left py-3.5 px-4 text-xs font-semibold uppercase tracking-wider', text.label)}>
+              <th className={cn('text-left py-3 px-3 sm:py-3.5 sm:px-4 text-xs font-semibold uppercase tracking-wider', text.label)}>
                 Status
               </th>
-              <th className={cn('text-left py-3.5 px-4 text-xs font-semibold uppercase tracking-wider', text.label)}>
+              <th className={cn('text-left py-3 px-3 sm:py-3.5 sm:px-4 text-xs font-semibold uppercase tracking-wider hidden sm:table-cell', text.label)}>
                 Date
               </th>
-              <th className={cn('text-right py-3.5 px-4 text-xs font-semibold uppercase tracking-wider', text.label)}>
+              <th className={cn('text-right py-3 px-3 sm:py-3.5 sm:px-4 text-xs font-semibold uppercase tracking-wider', text.label)}>
                 Amount
               </th>
             </tr>

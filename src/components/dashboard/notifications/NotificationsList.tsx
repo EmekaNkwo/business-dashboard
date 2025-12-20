@@ -94,14 +94,14 @@ export const NotificationsList: React.FC<NotificationsListProps> = ({
               <p className={cn('text-sm mb-1', text.secondary)}>{notification.message}</p>
               <div className="flex items-center justify-between mt-2">
                 <p className={cn('text-xs', text.tertiary)}>
-                  {formatTimeAgo(notification.createdAt)}
+                  {formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true })}
                 </p>
                 <div className="flex items-center gap-2">
                   {notification.actionUrl && (
                     <Link
                       href={notification.actionUrl}
                       onClick={(e) => e.stopPropagation()}
-                      className={cn('text-xs flex items-center gap-1', text.link)}
+                      className={cn('text-xs flex items-center gap-1', text.primary + ' hover:underline')}
                     >
                       <ExternalLink className="w-3 h-3" />
                       {notification.actionLabel || 'View'}

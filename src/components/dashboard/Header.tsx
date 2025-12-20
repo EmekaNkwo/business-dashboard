@@ -12,6 +12,7 @@ import {
   Calendar,
   Star,
   Shield,
+  Settings,
 } from "lucide-react";
 import { Button } from "../ui/Button";
 import Link from "next/link";
@@ -45,6 +46,7 @@ export const Header = ({
   title,
   subtitle,
   showActionButtons = true,
+  onCustomizeClick,
   onSearch,
   onFilterClick,
 }: HeaderProps = {}) => {

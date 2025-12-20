@@ -36,9 +36,9 @@ export const SummaryChart: React.FC<SummaryChartProps> = ({
 
   return (
     <Card>
-      <div className="h-64 min-h-[256px] w-full">
+      <div className="h-48 sm:h-56 md:h-64 min-h-[192px] sm:min-h-[224px] md:min-h-[256px] w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 5 }}>
+          <BarChart data={data} margin={{ top: 10, right: 5, left: -10, bottom: 5 }}>
             <XAxis
               dataKey="name"
               tick={{ fontSize: 12, fill: tickColor }}

@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { Investment, PortfolioSnapshot, AssetAllocation } from '@/lib/investments-service';
 
-interface PortfolioSummary {
+export interface PortfolioSummary {
   totalValue: number;
   totalCost: number;
   totalGainLoss: number;

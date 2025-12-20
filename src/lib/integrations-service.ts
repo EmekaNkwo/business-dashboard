@@ -223,7 +223,7 @@ export const integrationsService = {
   },
 
   // Available providers
-  getAvailableProviders: (type?: Integration['type']) => Array<{ name: string; type: Integration['type']; description: string; icon?: string }> => {
+  getAvailableProviders: (type?: Integration['type']): Array<{ name: string; type: Integration['type']; description: string; icon?: string }> => {
     const providers = [
       { name: 'Plaid', type: 'banking' as const, description: 'Connect bank accounts and credit cards', icon: '🏦' },
       { name: 'Stripe', type: 'payment' as const, description: 'Payment processing and transactions', icon: '💳' },

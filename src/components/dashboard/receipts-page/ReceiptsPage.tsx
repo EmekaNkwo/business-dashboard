@@ -89,7 +89,11 @@ export const ReceiptsPage = () => {
           <ReceiptsList
             receipts={receipts}
             onView={handleView}
-            onEdit={handleEdit}
+            onEdit={(receipt) => {
+              // For now, just open the view modal
+              // In a real app, you'd have an edit modal
+              handleView(receipt);
+            }}
             onDelete={handleDelete}
           />
         )}

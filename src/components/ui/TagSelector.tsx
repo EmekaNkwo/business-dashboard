@@ -49,13 +49,16 @@ export const TagSelector: React.FC<TagSelectorProps> = ({
     if (!newTagName.trim()) return;
 
     const { createTag } = useTagsStore.getState();
-    const newTag = await createTag({
+    await createTag({
       name: newTagName.trim(),
       color: newTagColor,
     });
-
-    if (newTag) {
-      await handleAddTag(newTag.id);
+    
+    // Refresh tags and add the newly created tag
+    await fetchTags();
+    const createdTag = tags.find(t => t.name === newTagName.trim());
+    if (createdTag) {
+      await handleAddTag(createdTag.id);
       setNewTagName('');
       setIsOpen(false);
     }

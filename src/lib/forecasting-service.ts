@@ -276,7 +276,7 @@ export const forecastingService = {
     const monthlyTotals = new Map<string, number>();
     relevantTransactions.forEach((t) => {
       const monthKey = new Date(t.date).toISOString().slice(0, 7);
-      monthlyTotals.set(monthKey, (monthlyTotals.get(monthKey) || 0) + t.amount);
+      monthlyTotals.set(monthKey, (monthlyTotals.get(monthKey) || 0) + Number(t.amount));
     });
 
     const amounts = Array.from(monthlyTotals.values());
